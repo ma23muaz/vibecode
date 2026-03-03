@@ -1,0 +1,5 @@
+:root {
+    --primary: #your-color;      /* Main brand color */
+    --secondary: #your-color;    /* Accent color */
+    --accent: #your-color;       /* CTAs */
+}

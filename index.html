@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bereka Cafe | በረካ ካፌ | Bereka Kaaffii</title>
+    <meta name="description" content="Bereka Cafe - Jimma's premier coffee house and restaurant. Specializing in Ethiopian coffee, local dishes, and warm hospitality near Jimma University.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Bereka Cafe brand colors - warm, inviting coffee tones */
+            --primary: #6F4E37;        /* Coffee brown - main brand color */
+            --primary-light: #8B6B4F;   /* Lighter coffee */
+            --secondary: #C4A35A;       /* Warm gold - like honey/tej */
+            --accent: #9B6B43;          /* Caramel - accents */
+            --cream: #FDF5E6;            /* Warm cream - background */
+            --dark: #2C1810;             /* Dark roast */
+            --warm-red: #9E2A2B;          /* Deep red - Ethiopian traditional */
+            --gray-600: #4a4a4a;
+            --gray-400: #8a8a8a;
+            --white: #ffffff;
+            
+            /* Spacing */
+            --container: 1200px;
+            --section-spacing: 5rem;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            color: var(--gray-600);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--cream);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Playfair Display", serif;
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .amharic {
+            font-family: "Inter", sans-serif;
+            letter-spacing: normal;
+        }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: var(--section-spacing) 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(111, 78, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 245, 230, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: "Playfair Display", serif;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            display: block;
+            font-family: "Inter", sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--cream), transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 small {
+            font-size: 1.5rem;
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-weight: 300;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* ===== WELCOME SECTION ===== */
+        .welcome {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .welcome-image {
+            position: relative;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .feature-list {
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .bilingual-text {
+            display: flex;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .amharic-text {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .oromo-text {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ===== MENU SECTION with YOUR exact prices ===== */
+        .menu {
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--cream);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid rgba(111, 78, 55, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(111, 78, 55, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .menu-item-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            flex: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-header h4 {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .menu-item-desc {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .menu-item-lang {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .lang-am {
+            color: var(--primary);
+            background: rgba(111, 78, 55, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        .lang-or {
+            color: var(--accent);
+            background: rgba(155, 107, 67, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        /* ===== GALLERY SECTION with placeholders ===== */
+        .gallery {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .gallery-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* ===== COFFEE SECTION ===== */
+        .coffee-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+        }
+
+        .coffee-section h2 {
+            color: var(--white);
+        }
+
+        .coffee-section h2::after {
+            background: var(--secondary);
+        }
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .coffee-features {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .coffee-feature {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .coffee-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .coffee-text h4 {
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .coffee-text p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .coffee-image {
+            position: relative;
+        }
+
+        .coffee-image img {
+            width: 100%;
+            border-radius: 20px;
+            border: 5px solid var(--secondary);
+        }
+
+        /* ===== JIMMA SPECIALTIES ===== */
+        .specialties {
+            background: var(--cream);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .specialty-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(111, 78, 55, 0.2);
+        }
+
+        .specialty-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .specialty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .specialty-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .specialty-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .specialty-lang {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .specialty-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--secondary);
+            color: var(--dark);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            border: 1px solid rgba(111, 78, 55, 0.1);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        /* ===== RESERVATION SECTION ===== */
+        .reservation {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .reservation h2 {
+            color: var(--white);
+        }
+
+        .reservation h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: "Inter", sans-serif;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .hours-badge {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        /* ===== LOCATION SECTION with your exact address ===== */
+        .location {
+            background: var(--cream);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .location-info {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .info-card {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .info-content h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(111, 78, 55, 0.2);
+        }
+
+        .hours-row.highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .map-placeholder {
+            background: var(--primary-light);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            border: 3px solid var(--secondary);
+            overflow: hidden;
+        }
+
+        .map-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== FOOTER with Telegram ===== */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col:first-child p {
+            margin: 1.5rem 0;
+            color: var(--gray-400);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--gray-400);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0088cc;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .telegram-link:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .welcome-grid,
+            .coffee-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="/" class="logo">Bereka Cafe<span>በረካ ካፌ | Bereka Kooffii</span></a>
+            
+            <div class="nav-links">
+                <a href="#welcome">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#coffee">Coffee</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#location">Location</a>
+                <a href="#reservation" class="btn btn-primary">Book Table</a>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bereka Cafe<br><small>በረካ ካፌ | Bereka Kooffii</small></h1>
+            <p>Experience the finest coffee in Jimma • Fresh food • Warm hospitality • Near Jimma University</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#reservation" class="btn btn-secondary" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Reserve Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section id="welcome" class="welcome">
+        <div class="container">
+            <div class="section-header">
+                <h2>Welcome to Bereka Cafe</h2>
+                <p class="amharic">እንኳን ወደ በረካ ካፌ በደህና መጡ</p>
+                <p>Baga nagaan dhuftan Bereka Kooffiitti</p>
+            </div>
+            
+            <div class="welcome-grid">
+                <div class="welcome-image">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1347&q=80" alt="Bereka Cafe interior">
+                </div>
+                
+                <div>
+                    <h3>Jimma's Favorite Coffee House</h3>
+                    <div class="bilingual-text">
+                        <span class="amharic-text">Amharic: በጅማ ውስጥ ምርጥ ካፌ</span>
+                        <span class="oromo-text">Afaan Oromo: Kooffii bishaan qabu kan Jimmaa</span>
+                    </div>
+                    <p>Located in the heart of Jimma, Bereka Cafe brings you the finest Ethiopian coffee, delicious local dishes, and a warm, welcoming atmosphere perfect for students, professionals, and families.</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fresh coffee from Jimma forests daily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ከጅማ ደኖች የተሰበሰበ ትኩስ ቡና</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Buna haaraa bosona Jimmaatii guyyuu</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Free WiFi for students • ነፃ ዋይ ፋይ • WiFi bilisaa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION with YOUR exact prices -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Menu / ምናሌ / Menu</h2>
+                <p>Delicious food at student-friendly prices</p>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Food</button>
+                <button class="category-btn">Drinks</button>
+                <button class="category-btn">Special</button>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Ruz with egg - 120 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ruz with egg">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Ruz with Egg</h4>
+                            <span class="price">120 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Rice with fried egg, vegetables, and special sauce</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ሩዝ ከእንቁላል ጋር</span>
+                            <span class="lang-or">Ruuzii fi hanqaaquu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pasta with egg - 120 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pasta with egg">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Pasta with Egg</h4>
+                            <span class="price">120 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Fresh pasta with egg and our special tomato sauce</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ፓስታ ከእንቁላል ጋር</span>
+                            <span class="lang-or">Paastaa fi hanqaaquu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ruz with foon (meat) - 250 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ruz with meat">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Ruz with Meat (Foon)</h4>
+                            <span class="price">250 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Rice with tender meat, vegetables, and special sauce</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ሩዝ ከስጋ ጋር (ፉን)</span>
+                            <span class="lang-or">Ruuzii fi foon</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Firfir - 100 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Firfir">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Firfir</h4>
+                            <span class="price">100 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Traditional Ethiopian spiced bread with berbere</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ፍርፍር</span>
+                            <span class="lang-or">Firfir</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Normal Pasta - 100 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1622973536968-3ead9e780960?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Normal pasta">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Normal Pasta</h4>
+                            <span class="price">100 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Simple pasta with our house tomato sauce</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">መደበኛ ፓስታ</span>
+                            <span class="lang-or">Paastaa idilee</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Normal Ruz - 100 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1516684732162-798a0062be99?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Normal rice">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Normal Ruz</h4>
+                            <span class="price">100 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Plain rice with vegetables</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">መደበኛ ሩዝ</span>
+                            <span class="lang-or">Ruuzii idilee</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bereka Special - 100 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bereka special">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Bereka Special</h4>
+                            <span class="price">100 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">House special combination dish</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">የበረካ ልዩ</span>
+                            <span class="lang-or">Bereka addaa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juusii - 90 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Fresh juice">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Juusii (Fresh Juice)</h4>
+                            <span class="price">90 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Fresh seasonal fruit juice - mango, avocado, papaya</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ጁሲ (ትኩስ ጭማቂ)</span>
+                            <span class="lang-or">Juusii (cuunfaa)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shorbaa - 60 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Soup">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Shorbaa (Soup)</h4>
+                            <span class="price">60 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Hot and comforting traditional soup</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ሾርባ</span>
+                            <span class="lang-or">Shorbaa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Soft Drinks - max 60 ETB -->
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Soft drinks">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4>Soft Drinks</h4>
+                            <span class="price">≤60 ETB</span>
+                        </div>
+                        <p class="menu-item-desc">Coca Cola, Fanta, Sprite, Pepsi, Mirinda</p>
+                        <div class="menu-item-lang">
+                            <span class="lang-am">ለስላሳ መጠጦች</span>
+                            <span class="lang-or">Dhugaatii dadhaboo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p class="amharic">ሁሉም ዋጋዎች በብር ናቸው</p>
+                <p>Hinnoonni hundi Birraan jira (All prices in ETB)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION with placeholders -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Gallery / ፎቶ ማሳያ / Galerii</h2>
+                <p>Take a look inside Bereka Cafe</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-coffee"></i>
+                        <p>Our Coffee</p>
+                        <small>ቡናችን • Buna keenya</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Fresh Jimma Coffee</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-utensils"></i>
+                        <p>Our Food</p>
+                        <small>ምግባችን • Nyaata keenya</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Delicious Dishes</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-store"></i>
+                        <p>Interior</p>
+                        <small>ውስጠኛ ክፍል • Keessa</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Cozy Atmosphere</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-users"></i>
+                        <p>Happy Customers</p>
+                        <small>ደስተኛ ደንበኞች • Maamila gammadoo</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Our Community</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-mug-hot"></i>
+                        <p>Coffee Ceremony</p>
+                        <small>የቡና ሥነ ሥርዓት • Sirna Buna</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Traditional Ceremony</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-cake"></i>
+                        <p>Snacks & Pastries</p>
+                        <small>መክሰስ • Cidha</small>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h4>Fresh Daily</h4>
+                        <p>Click to view</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COFFEE SECTION -->
+    <section id="coffee" class="coffee-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Coffee / ቡናችን / Buna Keenya</h2>
+                <p style="color: var(--white);">Direct from Jimma's forests to your cup</p>
+            </div>
+            
+            <div class="coffee-grid">
+                <div class="coffee-features">
+                    <div class="coffee-feature">
+                        <div class="coffee-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="coffee-text">
+                            <h4>100% Jimma Coffee</h4>
+                            <p>Sourced from local farmers in the Jimma Zone</p>
+                            <p class="amharic" style="font-size: 0.9rem;">ከጅማ ገበሬዎች የተገኘ</p>
+                            <p style="font-size: 0.9rem;">Qonnaan bultoota Jimmaa irraa</p>
+                        </div>
+                    </div>
+                    
+                    <div class="coffee-feature">
+                        <div class="coffee-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="coffee-text">
+                            <h4>Fresh Roasted Daily</h4>
+                            <p>We roast small batches every morning</p>
+                            <p class="amharic" style="font-size: 0.9rem;">በየቀኑ ጠዋት የሚቀመስ</p>
+                            <p style="font-size: 0.9rem;">Guyyuu ganama waadhamu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="coffee-feature">
+                        <div class="coffee-icon">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <div class="coffee-text">
+                            <h4>Traditional Ceremony</h4>
+                            <p>Experience the full Ethiopian coffee ceremony</p>
+                            <p class="amharic" style="font-size: 0.9rem;">የኢትዮጵያ ቡና ሥነ ሥርዓት</p>
+                            <p style="font-size: 0.9rem;">Sirna buna Itoophiyaa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coffee-image">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ethiopian coffee ceremony">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JIMMA SPECIALTIES -->
+    <section id="specialties" class="specialties">
+        <div class="container">
+            <div class="section-header">
+                <h2>Jimma Specialties</h2>
+                <p>Unique flavors from our region</p>
+            </div>
+            
+            <div class="specialties-grid">
+                <div class="specialty-card">
+                    <div class="specialty-image">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jimma Coffee">
+                    </div>
+                    <div class="specialty-content">
+                        <h3>Jimma Coffee</h3>
+                        <div class="specialty-lang">
+                            <span>ጅማ ቡና</span>
+                            <span>Buna Jimmaa</span>
+                        </div>
+                        <p>Rich, full-bodied coffee with wine-like acidity</p>
+                        <span class="specialty-tag">Local Favorite</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card">
+                    <div class="specialty-image">
+                        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Local Honey">
+                    </div>
+                    <div class="specialty-content">
+                        <h3>Jimma Honey</h3>
+                        <div class="specialty-lang">
+                            <span>ጅማ ማር</span>
+                            <span>Damman Jimmaa</span>
+                        </div>
+                        <p>Pure forest honey from local beekeepers</p>
+                        <span class="specialty-tag">100% Natural</span>
+                    </div>
+                </div>
+                
+                <div class="specialty-card">
+                    <div class="specialty-image">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kocho">
+                    </div>
+                    <div class="specialty-content">
+                        <h3>Kocho</h3>
+                        <div class="specialty-lang">
+                            <span>ቆጮ</span>
+                            <span>Kochoo</span>
+                        </div>
+                        <p>Traditional bread from false banana plant</p>
+                        <span class="specialty-tag">Cultural Dish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Reviews</h2>
+                <p>What our guests say about us</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Best coffee in Jimma! The atmosphere is perfect for studying or meeting friends."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AT</div>
+                        <div class="author-info">
+                            <h4>Abebe Tesfaye</h4>
+                            <p>Jimma University Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "ምርጥ ቡና እና ምግብ። በጣም አመሰግናለሁ!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">HG</div>
+                        <div class="author-info">
+                            <h4>Hiwot Gebre</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Buna fi nyaanni isaanii bay'ee mi'aawa. Namni hojjetus gaariidha."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">KM</div>
+                        <div class="author-info">
+                            <h4>Kedir Mohammed</h4>
+                            <p>Local Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION SECTION with hours -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <h2>Make a Reservation</h2>
+            <p>Book your table for lunch, dinner, or coffee ceremony</p>
+            
+            <div class="hours-badge">
+                <i class="fas fa-clock"></i> 
+                Launch: 11am - 3pm | Dinner: 6pm - 10pm | Fixirii: 3pm - 5pm
+            </div>
+            <p style="margin-bottom: 2rem;">ምሳ 11-3 | እራት 6-10 | ፍቂሪ 3-5</p>
+            
+            <form class="reservation-form" id="reservationForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name / ስምዎ / Maqaa kee" required id="name">
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone / ስልክ / Bilbila" value="0902239662" id="phone">
+                </div>
+                <div class="form-group">
+                    <input type="date" required id="date">
+                </div>
+                <div class="form-group">
+                    <input type="time" required id="time">
+                </div>
+                <div class="form-group">
+                    <select required id="guests">
+                        <option value="">Guests / እንግዶች / Keessummaa</option>
+                        <option>1-2</option>
+                        <option>3-4</option>
+                        <option>5-6</option>
+                        <option>7+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="request">
+                        <option value="">Special Request</option>
+                        <option>Vegetarian</option>
+                        <option>Coffee Ceremony</option>
+                        <option>Birthday</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <textarea placeholder="Additional notes... ተጨማሪ ማስታወሻ... Hubannoo dabalataa..." id="notes"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" onclick="alert('Thank you! We will confirm your reservation via Telegram @bereka.com or phone 0902239662. እናመሰግናለን! Galatoomaa!')">Book Now / አሁን ይያዙ / Amma book godhaa</button>
+                </div>
+            </form>
+            
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <i class="fas fa-phone"></i> Call us: 0902239662 | 
+                <i class="fab fa-telegram"></i> Telegram: @bereka.com
+            </p>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION with YOUR exact addresses -->
+    <section id="location" class="location">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Us / እኛን ያግኙ / Nuu argadhaa</h2>
+                <p>Two convenient locations in Jimma</p>
+            </div>
+            
+            <div class="location-grid">
+                <div class="location-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Main Location</h4>
+                            <p><strong>Jimma Kitto Furdisa</strong><br>
+                            Near the market area<br>
+                            ጅማ ኪቶ ፉርዲሳ</p>
+                            <p class="amharic" style="margin-top: 0.5rem;">ዋና ቦታችን</p>
+                            <p>Iddoo guddaa keenya</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Second Location</h4>
+                            <p><strong>JIT Campus (Jimma Institute of Technology)</strong><br>
+                            Near the university<br>
+                            ጂአይቲ ካምፓስ አጠገብ</p>
+                            <p class="amharic" style="margin-top: 0.5rem;">ሁለተኛ ቦታችን</p>
+                            <p>Kampasii JIT bira</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Hours / ሰዓታት / Sa'aatii</h4>
+                            <div class="hours-grid">
+                                <div class="hours-row">
+                                    <span>Monday - Saturday</span>
+                                    <span>8am - 10pm</span>
+                                </div>
+                                <div class="hours-row highlight">
+                                    <span>Launch</span>
+                                    <span>11am - 3pm</span>
+                                </div>
+                                <div class="hours-row highlight">
+                                    <span>Fixirii</span>
+                                    <span>3pm - 5pm</span>
+                                </div>
+                                <div class="hours-row highlight">
+                                    <span>Dinner</span>
+                                    <span>6pm - 10pm</span>
+                                </div>
+                                <div class="hours-row">
+                                    <span>Sunday</span>
+                                    <span>12pm - 8pm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Contact</h4>
+                            <p><strong>0902239662</strong><br>
+                            <i class="fab fa-telegram"></i> @bereka.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-placeholder">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-map-location-dot" style="font-size: 4rem; margin-bottom: 1rem; color: var(--secondary);"></i>
+                        <h3 style="color: white;">Google Map Integration</h3>
+                        <p style="color: white;">📍 Jimma Kitto Furdisa<br>📍 Near JIT Campus</p>
+                        <p style="color: rgba(255,255,255,0.8); margin-top: 1rem;">Add your Google Maps embed code here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo" style="color: white;">Bereka Cafe</a>
+                    <p>Jimma's finest coffee and restaurant since 2020. Serving students, professionals, and families with authentic Ethiopian hospitality.</p>
+                    
+                    <a href="https://t.me/bereka" class="telegram-link">
+                        <i class="fab fa-telegram"></i> Join us on Telegram @bereka.com
+                    </a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#menu">Menu / ምናሌ</a></li>
+                        <li><a href="#coffee">Coffee / ቡና</a></li>
+                        <li><a href="#gallery">Gallery / ፎቶ</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 0902239662</li>
+                        <li><i class="fab fa-telegram"></i> @bereka.com</li>
+                        <li><i class="fas fa-location-dot"></i> Jimma Kitto Furdisa</li>
+                        <li><i class="fas fa-location-dot"></i> Near JIT Campus</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <ul>
+                        <li>Mon-Sat: 8am - 10pm</li>
+                        <li>Sunday: 12pm - 8pm</li>
+                        <li>Launch: 11am - 3pm</li>
+                        <li>Fixirii: 3pm - 5pm</li>
+                        <li>Dinner: 6pm - 10pm</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bereka Cafe. All rights reserved. | በረካ ካፌ | Bereka Kooffii Jimmaa</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                    <span class="amharic">በጅማ ኪቶ ፉርዲሳ እና በጂአይቲ ካምፓስ አጠገብ እንገኛለን</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            alert('Mobile menu would open - navigation: Home, Menu, Coffee, Gallery, Location, Reserve');
+        });
+
+        // Menu category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Reservation form validation
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! We will confirm your reservation via Telegram @bereka.com or phone 0902239662.\n\nእናመሰግናለን! ቦታ ማስያዣዎ ተረጋግጧል።\n\nGalatoomaa! Booking kee mirkanaa'eera.');
+        });
+
+        // Gallery item click
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                alert('Photo gallery would open here. Add your real photos to replace placeholders!');
+            });
+        });
+    </script>
+</body>
+</html>
